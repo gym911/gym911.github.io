@@ -1,0 +1,67 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إدارة الجيم</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:#000;color:#eee;display:flex;min-height:100vh}
+aside{width:220px;background:#0b0b0f;padding:20px;flex-shrink:0}aside h1{font-size:20px;color:#2563eb;margin:0 0 24px}
+aside a{cursor:pointer;display:block;padding:10px 12px;border-radius:8px;color:#bbb;margin-bottom:4px;font-size:15px}aside a.on{background:#dc2626;color:#fff}
+main{flex:1;padding:24px;max-width:1000px}h2{margin:0 0 16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px}
+.card{background:#0b0b0f;border-radius:12px;padding:16px}.card b{font-size:28px;display:block;color:#2563eb}.card span{color:#999;font-size:13px}
+table{width:100%;border-collapse:collapse;background:#0b0b0f;border-radius:12px;overflow:hidden;margin-bottom:24px}
+th,td{padding:10px 12px;text-align:right;font-size:14px;border-bottom:1px solid #1b1f2e}th{color:#999;font-weight:500}
+.tag{padding:2px 8px;border-radius:99px;font-size:12px;background:#12307a;color:#60a5fa}.tag.r{background:#5c1414;color:#ff8a8a}
+.btn{display:inline-block;background:#2563eb;color:#fff;padding:8px 14px;border-radius:8px;font-size:14px;margin-bottom:12px}
+.role{background:#1b1f2e;padding:8px 12px;border-radius:8px;font-size:13px;margin-bottom:20px;display:inline-block}
+@media(max-width:700px){body{flex-direction:column}aside{width:100%;display:flex;gap:6px;overflow:auto;padding:12px}aside h1{display:none}aside a{white-space:nowrap;margin:0}}
+.screen{display:none;width:100%}.screen.on{display:flex}
+.login{margin:auto;background:#0b0b0f;padding:28px;border-radius:16px;width:340px;max-width:92%}
+.login h2{color:#2563eb}.login .tabs{display:flex;gap:6px;margin-bottom:16px}.login .tabs span{flex:1;text-align:center;padding:8px;border-radius:8px;background:#1b1f2e;font-size:14px}.login .tabs span.on{background:#2563eb}
+.login label{display:block;font-size:13px;color:#999;margin:10px 0 4px}.login .in{background:#000;border:1px solid #1b1f2e;border-radius:8px;padding:10px;font-size:14px;color:#777}
+.login .btn{width:100%;text-align:center;margin-top:18px}
+.chk{color:#60a5fa;text-align:center}.no{color:#555;text-align:center}
+.offer{background:linear-gradient(135deg,#2563eb,#dc2626);border-radius:12px;padding:16px;margin-bottom:12px}.offer b{display:block;font-size:17px;margin-bottom:4px}
+.eq{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:24px}.eq div{background:#0b0b0f;border-radius:12px;padding:14px;font-size:14px}.eq small{display:block;color:#999;margin-top:4px}
+.note{color:#999;font-size:13px;margin:-8px 0 16px}
+a{text-decoration:none}input.in{display:block;width:100%;font:inherit;color:#eee}body{overflow-x:hidden}.screen{min-width:0;min-height:100vh}main{min-width:0;width:100%}.login .tabs span{cursor:pointer}#s-roles main{overflow-x:auto}.login{align-self:center}#s-login{padding:24px 0}
+@media(max-width:700px){.screen.on{flex-direction:column}main{padding:16px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}th,td{padding:9px 6px;font-size:12px}#s-roles table{min-width:600px}#s-roles main{overflow-x:auto}aside{flex-shrink:0}aside a{flex-shrink:0}.role{line-height:1.8}}
+</style></head><body><div class="screen" id="s-login"><div class="login"><h2>🏋️ تسجيل الدخول</h2><div class="tabs"><span class="on" id="t1">موظف</span><span id="t2">عضو</span></div>
+<label>الكود الشخصي للشغل</label><input class="in" placeholder="مثال: 1042" autocomplete="off"><label>كلمة السر</label><input class="in" type="password" placeholder="للعرض فقط، لا تدخل كلمة سر حقيقية" autocomplete="off"><a class="btn" style="display:block" href="#staff" id="lb">دخول</a>
+<p class="note" style="margin-top:14px">نموذج مبدئي ببيانات وهمية. لا يوجد تسجيل دخول أو حفظ فعلي.</p></div></div><div class="screen on" id="s-staff" >
+<aside><h1>🏋️ إدارة الجيم</h1><a class="on" href="#staff">الرئيسية</a><a>الأعضاء</a><a>الحضور</a><a>جدول الكباتن</a><a>الحصص</a><a>الاشتراكات</a><a>الموظفين</a><a href="#roles">الأدوار والصلاحيات</a><a href="#member">شاشة العضو ←</a><a href="#login">تسجيل خروج</a></aside>
+<main><div class="role">دخول: أحمد (كابتن) · كود 1042</div>
+<h2>لوحة اليوم</h2>
+<div class="cards"><div class="card"><b>86</b><span>حضور اليوم</span></div><div class="card"><b>12</b><span>اشتراكات تنتهي قريب</span></div><div class="card"><b>5</b><span>كباتن شغالين</span></div><div class="card"><b>7</b><span>حصص النهارده</span></div></div>
+<h2>حصص النهارده</h2><span class="btn">+ حصة جديدة</span>
+<table><tr><th>الوقت</th><th>الحصة</th><th>الكابتن</th><th>الحجز</th></tr>
+<tr><td>6:00 ص</td><td>كارديو</td><td>كابتن أحمد</td><td>12/15</td></tr>
+<tr><td>5:00 م</td><td>تضخيم</td><td>كابتن محمود</td><td>15/15</td></tr>
+<tr><td>8:00 م</td><td>كروس فيت</td><td>كابتن سارة</td><td>9/15</td></tr></table>
+<h2>الأعضاء</h2><span class="btn">+ عضو جديد</span>
+<table><tr><th>الاسم</th><th>الباقة</th><th>ينتهي</th><th>الحالة</th></tr>
+<tr><td>محمد علي</td><td>شهري</td><td>15 ديسمبر</td><td><span class="tag">ساري</span></td></tr>
+<tr><td>كريم حسن</td><td>3 شهور</td><td>2 ديسمبر</td><td><span class="tag r">قريب ينتهي</span></td></tr>
+<tr><td>منى سمير</td><td>سنوي</td><td>10 مارس</td><td><span class="tag">ساري</span></td></tr></table>
+</main></div><div class="screen" id="s-roles"><aside><h1>🏋️ إدارة الجيم</h1><a href="#staff">الرئيسية</a><a>الموظفين</a><a class="on">الأدوار والصلاحيات</a></aside><main>
+<div class="role">دخول: المالك (أدمن)</div><h2>الأدوار والصلاحيات</h2><span class="btn">+ دور جديد</span>
+<p class="note">المالك يعمل الأدوار ويحدد لكل دور يقدر يعمل إيه. كل موظف (من المالك للعامل) له حساب وكود شخصي.</p>
+<table><tr><th>الصلاحية</th><th>مالك</th><th>مدير</th><th>كابتن</th><th>استقبال</th><th>عامل نظافة</th></tr>
+<tr><td>الأعضاء</td><td class="chk">✔</td><td class="chk">✔</td><td class="chk">عرض</td><td class="chk">✔</td><td class="no">—</td></tr>
+<tr><td>الحضور</td><td class="chk">✔</td><td class="chk">✔</td><td class="chk">✔</td><td class="chk">✔</td><td class="no">—</td></tr>
+<tr><td>الاشتراكات والمدفوعات</td><td class="chk">✔</td><td class="chk">✔</td><td class="no">—</td><td class="chk">✔</td><td class="no">—</td></tr>
+<tr><td>جدول الكباتن والحصص</td><td class="chk">✔</td><td class="chk">✔</td><td class="chk">جدولي</td><td class="chk">عرض</td><td class="no">—</td></tr>
+<tr><td>العروض</td><td class="chk">✔</td><td class="chk">✔</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+<tr><td>الأجهزة والصيانة</td><td class="chk">✔</td><td class="chk">✔</td><td class="chk">عرض</td><td class="no">—</td><td class="chk">مهامي</td></tr>
+<tr><td>الموظفين والأدوار</td><td class="chk">✔</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr></table></main></div><div class="screen" id="s-member"><main style="margin:auto"><div class="role">أهلا يا كريم · عضوية رقم 3187 · ينتهي 2 ديسمبر</div>
+<h2>العروض</h2><div class="offer"><b>عرض جديد: جدد 3 شهور واحصل على شهر هدية</b>لحد 15 ديسمبر</div><div class="offer" style="background:#1b1f2e"><b>خصم 20% على الجلسات الخاصة</b>مع الكباتن</div>
+<h2>الأجهزة في الجيم</h2><div class="eq"><div>تريدميل<small>8 أجهزة</small></div><div>بار وأوزان<small>6 محطات</small></div><div>دراجات<small>5</small></div><div>كابلات<small>4</small></div></div>
+<p><a class="btn" href="#login">رجوع للدخول</a></p><h2>حصصي</h2><table><tr><th>الوقت</th><th>الحصة</th><th>الكابتن</th></tr><tr><td>5:00 م</td><td>تضخيم</td><td>كابتن محمود</td></tr></table></main></div><script>
+document.addEventListener('click',function(e){
+if(e.target.id==='t1'||e.target.id==='t2'){
+var member=e.target.id==='t2';
+document.getElementById('t1').classList.toggle('on',!member);document.getElementById('t2').classList.toggle('on',member);
+var labels=document.querySelectorAll('.login label'),inputs=document.querySelectorAll('.login input');
+labels[0].textContent=member?'رقم العضوية':'الكود الشخصي للشغل';labels[1].textContent=member?'الاسم':'كلمة السر';
+inputs[0].placeholder=member?'مثال: 3187':'مثال: 1042';inputs[1].type=member?'text':'password';inputs[1].placeholder=member?'مثال: كريم حسن':'للعرض فقط، لا تدخل كلمة سر حقيقية';
+document.getElementById('lb').href=member?'#member':'#staff';
+}});
+function r(){var h=(location.hash||'#login').slice(1);if(!['login','staff','roles','member'].includes(h))h='login';document.querySelectorAll('.screen').forEach(function(e){e.classList.toggle('on',e.id==='s-'+h)})}addEventListener('hashchange',r);r();
+</script></body></html>
